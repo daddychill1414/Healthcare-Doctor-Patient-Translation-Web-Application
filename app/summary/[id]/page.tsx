@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 
@@ -29,11 +29,7 @@ export default function PrintSummaryPage() {
     const [conversationInfo, setConversationInfo] = useState<any>(null);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        fetchData();
-    }, [conversationId]);
-
-    const fetchData = async () => {
+    const fetchData = useCallback(async () => {
         try {
             // Fetch conversation and messages
             const convResponse = await fetch(`/api/conversations/${conversationId}`);
@@ -60,7 +56,11 @@ export default function PrintSummaryPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [conversationId]);
+
+    useEffect(() => {
+        fetchData();
+    }, [fetchData]);
 
     const handlePrint = () => {
         window.print();
