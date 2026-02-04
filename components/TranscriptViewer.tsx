@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 interface Message {
     id: string;
@@ -22,11 +22,7 @@ export default function TranscriptViewer({ conversationId, onClose }: Transcript
     const [loading, setLoading] = useState(true);
     const [conversationInfo, setConversationInfo] = useState<any>(null);
 
-    useEffect(() => {
-        fetchTranscript();
-    }, [conversationId]);
-
-    const fetchTranscript = async () => {
+    const fetchTranscript = useCallback(async () => {
         try {
             const response = await fetch(`/api/conversations/${conversationId}`);
             const data = await response.json();
@@ -40,7 +36,11 @@ export default function TranscriptViewer({ conversationId, onClose }: Transcript
         } finally {
             setLoading(false);
         }
-    };
+    }, [conversationId]);
+
+    useEffect(() => {
+        fetchTranscript();
+    }, [fetchTranscript]);
 
     const downloadTranscript = () => {
         const transcript = messages.map((msg, index) => {
@@ -115,8 +115,8 @@ export default function TranscriptViewer({ conversationId, onClose }: Transcript
                         >
                             <div className="flex items-center gap-2 mb-2">
                                 <span className={`px-3 py-1 rounded-full text-xs font-semibold ${message.role === 'doctor'
-                                        ? 'bg-primary-100 text-primary-700 print:bg-gray-200'
-                                        : 'bg-green-100 text-green-700 print:bg-gray-200'
+                                    ? 'bg-primary-100 text-primary-700 print:bg-gray-200'
+                                    : 'bg-green-100 text-green-700 print:bg-gray-200'
                                     }`}>
                                     {message.role === 'doctor' ? '👨‍⚕️ Doctor' : '🧑‍🦱 Patient'}
                                 </span>

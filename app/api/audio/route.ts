@@ -4,6 +4,8 @@ import path from 'path';
 import dbConnect from '@/lib/mongodb';
 import AudioFile from '@/lib/models/AudioFile';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: NextRequest) {
     try {
         await dbConnect();

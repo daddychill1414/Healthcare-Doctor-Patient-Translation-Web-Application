@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 interface SummaryPanelProps {
     conversationId: string;
@@ -20,11 +20,7 @@ export default function SummaryPanel({ conversationId, onClose }: SummaryPanelPr
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => {
-        generateSummary();
-    }, [conversationId]);
-
-    const generateSummary = async () => {
+    const generateSummary = useCallback(async () => {
         setLoading(true);
         setError(null);
 
@@ -47,7 +43,11 @@ export default function SummaryPanel({ conversationId, onClose }: SummaryPanelPr
         } finally {
             setLoading(false);
         }
-    };
+    }, [conversationId]);
+
+    useEffect(() => {
+        generateSummary();
+    }, [generateSummary]);
 
     return (
         <div className="w-80 flex-shrink-0">
