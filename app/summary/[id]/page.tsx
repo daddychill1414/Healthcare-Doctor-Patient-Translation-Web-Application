@@ -58,6 +58,7 @@ export default function PrintSummaryPage() {
         }
     }, [conversationId]);
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => {
         fetchData();
     }, [fetchData]);

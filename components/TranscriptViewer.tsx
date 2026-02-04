@@ -38,6 +38,7 @@ export default function TranscriptViewer({ conversationId, onClose }: Transcript
         }
     }, [conversationId]);
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => {
         fetchTranscript();
     }, [fetchTranscript]);

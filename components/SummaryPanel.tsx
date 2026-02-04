@@ -45,6 +45,7 @@ export default function SummaryPanel({ conversationId, onClose }: SummaryPanelPr
         }
     }, [conversationId]);
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => {
         generateSummary();
     }, [generateSummary]);
