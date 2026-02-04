@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import AudioRecorder from '@/components/AudioRecorder';
@@ -16,7 +16,7 @@ interface Message {
     audioFileId?: string;
 }
 
-export default function ChatPage() {
+function ChatContent() {
     const searchParams = useSearchParams();
     const role = searchParams.get('role') as 'doctor' | 'patient';
     const language = searchParams.get('language') || 'en';
@@ -264,5 +264,17 @@ export default function ChatPage() {
                 )}
             </div>
         </div>
+    );
+}
+
+export default function ChatPage() {
+    return (
+        <Suspense fallback={
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+            </div>
+        }>
+            <ChatContent />
+        </Suspense>
     );
 }

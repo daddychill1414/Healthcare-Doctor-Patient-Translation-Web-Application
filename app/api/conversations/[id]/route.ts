@@ -12,7 +12,7 @@ export async function GET(
 
         const { id } = params;
 
-        const conversation = await Conversation.findById(id).lean();
+        const conversation = await Conversation.findById(id).lean() as any;
 
         if (!conversation) {
             return NextResponse.json(

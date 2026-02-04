@@ -3,6 +3,8 @@ import dbConnect from '@/lib/mongodb';
 import Message from '@/lib/models/Message';
 import { translateText } from '@/lib/services/translator';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: NextRequest) {
     try {
         await dbConnect();
