@@ -5,7 +5,7 @@ A full-stack web application that enables real-time translation between doctors 
 ## 🎯 Project Overview
 
 This application bridges language barriers in medical consultations by providing:
--Real-time translation of messages between doctor and patient
+- Real-time translation of messages between doctor and patient
 - Intuitive chat interface with clear role differentiation
 - Audio recording and playback within conversations
 - Persistent conversation logging with timestamps
@@ -61,7 +61,7 @@ medical-translator/
 │   │   ├── audio/           # Audio file upload/retrieval
 │   │   └── summary/         # AI summary generation
 │   ├── chat/                # Chat interface page
-│   ├── history/             # Conversation history &search
+│   ├── history/             # Conversation history & search
 │   ├── layout.tsx           # Root layout with SEO
 │   ├── page.tsx             # Landing page with role selection
 │   └── globals.css          # Global styles and Tailwind config
@@ -267,3 +267,4 @@ Created as a demonstration of full-stack development with AI integration for med
 
 **Live Demo**: [Your Vercel URL Here]  
 **GitHub Repository**: [Your GitHub URL Here]
+
