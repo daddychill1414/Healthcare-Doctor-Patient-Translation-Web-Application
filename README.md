@@ -15,7 +15,7 @@ This application bridges language barriers in medical consultations by providing
 ## ✨ Features Completed
 
 ### Core Functionalities
-- ✅ **Real-Time Doctor-Patient Translation**: Messages are instantly translated using OpenAI's GPT-3.5-turbo
+- 🔄 **Real-Time Doctor-Patient Translation**: Simulated translation for demonstration purposes (Mock implementation)
 - ✅ **Text Chat Interface**: Clean, modern UI with gradient styling and role-based message bubbles
 - ✅ **Audio Recording & Storage**: Browser-based recording with playback and server storage
 - ✅ **Conversation Logging**: All messages and audio stored persistently in MongoDB with timestamps
@@ -42,8 +42,8 @@ This application bridges language barriers in medical consultations by providing
 - **Mongoose**: ODM for MongoDB with schema validation
 
 ### AI & APIs
-- **OpenAI GPT-3.5-turbo**: Fast, cost-effective translation
-- **OpenAI GPT-4-turbo**: High-quality medical summary generation with structured output
+- **Translation Engine**: Mock implementation (Simulates translation for demo)
+- **OpenAI GPT-4-turbo**: Optional - used for medical summaries if API key is provided (Falls back to keyword matching if not)
 - **Web Audio API**: Browser-based audio recording
 
 ### Deployment
@@ -185,9 +185,9 @@ medical-translator/
 
 ## 🤖 AI Tools and Resources Leveraged
 
-### OpenAI Models
-- **GPT-3.5-turbo**: Used for real-time translation (cost-effective, fast)
-- **GPT-4-turbo-preview**: Used for medical summaries (higher quality, structured output)
+### AI Implementation
+- **Translation**: Currently uses a robust mock system that appends language tags (e.g., `[ES]`) to demonstrate flow without API costs.
+- **Summarization**: Hybrid approach - uses GPT-4-turbo if API key exists, otherwise uses local keyword analysis.
 
 ### Prompt Engineering
 - **Translation prompts**: Optimized for medical terminology preservation
@@ -209,9 +209,9 @@ medical-translator/
    - **Impact**: "Near real-time" rather than instant updates
    - **Future Enhancement**: Could add Socket.io or Next.js server actions
 
-3. **OpenAI API Costs**: Translation and summarization have API costs
-   - **Current approach**: GPT-3.5 for translation (~$0.002/1K tokens), GPT-4 for summaries
-   - **Mitigation**: Could add caching, rate limiting in production
+3. **Translation Accuracy**: Current deployment uses mock translation
+   - **Reason**: To ensure zero-cost deployment for demonstration
+   - **Production needs**: Connect real Translation API (Google/Azure/OpenAI)
 
 4. **Text Search**: MongoDB text search is case-insensitive but basic
    - **Enhancement**: Could use full-text search engines like Elasticsearch for better relevance
