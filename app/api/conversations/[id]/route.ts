@@ -5,12 +5,12 @@ import Message from '@/lib/models/Message';
 
 export async function GET(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
         await dbConnect();
 
-        const { id } = params;
+        const { id } = await params;
 
         const conversation = await Conversation.findById(id).lean() as any;
 
